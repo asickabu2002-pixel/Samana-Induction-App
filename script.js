@@ -1,0 +1,6 @@
+const $=s=>document.querySelector(s);const welcome=$('#welcome'),formWrap=$('#formWrap'),form=$('#registrationForm'),insuranceBox=$('#insuranceBox'),insuranceFile=$('#insuranceFile'),result=$('#result');
+$('#startBtn').onclick=()=>{welcome.classList.add('hidden');formWrap.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+document.querySelectorAll('input[name="insurance"]').forEach(r=>r.addEventListener('change',e=>{const yes=e.target.value==='yes';insuranceBox.classList.toggle('hidden',!yes);insuranceFile.required=yes}));
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const id='SAM-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*9000)+1000);$('#applicationNo').textContent=id;formWrap.classList.add('hidden');result.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('#newRegistration').onclick=()=>{form.reset();insuranceBox.classList.add('hidden');insuranceFile.required=false;result.classList.add('hidden');welcome.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+const d=new Date();const local=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);$('#visitDate').min=local;
