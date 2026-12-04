@@ -185,7 +185,7 @@ form.addEventListener('submit', async (event) => {
         applicationNo
       );
       additionalPaths.push(path);
-   const record = {
+      const record = {
   registration_type: registrationType,
   visitor_type: registrationType,
   full_name: $('#fullName').value.trim(),
@@ -203,3 +203,33 @@ form.addEventListener('submit', async (event) => {
   status: 'Pending',
   application_no: applicationNo
 };
+
+const { error } = await client
+  .from(SUPABASE_TABLE)
+  .insert([record]);
+
+if (error) throw error;
+
+$('#applicationNo').textContent = applicationNo;
+formWrap.classList.add('hidden');
+result.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+
+} catch (error) {
+  console.error(error);
+  showMessage(
+    `Registration could not be submitted: ${error.message}. Please contact the HSE team.`
+  );
+} finally {
+  submitButton.disabled = false;
+  submitButton.textContent = 'Submit Registration →';
+}
+});
+
+const today = new Date();
+const localDate = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+$('#visitDate').min = localDate;
+$('#openPdf').disabled = true;
