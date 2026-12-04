@@ -1,3 +1,3 @@
 const SUPABASE_URL = 'https://vlqfzzzqvqqcccefrahe.supabase.co';
 
-const SUPABASE_PUBLISHABLE_KEY = 'YOUR_PUBLISHABLE_KEY_HERE';
+const SUPABASE_PUBLISHABLE_KEY = sb_publishable_E7XI7fupnYf18rQTHWJhNQ_Bp5mMC7l
