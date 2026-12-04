@@ -1,7 +1,7 @@
 
 const $ = (selector) => document.querySelector(selector);
 
-const SUPABASE_TABLE = 'visitor registration';
+const SUPABASE_TABLE = 'visitor_registrations';
 const STORAGE_BUCKET = 'induction-documents';
 
 const PDF_FILES = {
