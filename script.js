@@ -188,49 +188,21 @@ form.addEventListener('submit', async (event) => {
     }
 
     const record = {
-      'registration_type': registrationType,
-      'name': $('#fullName').value.trim(),
-      'emirates id': $('#eid').value.trim(),
-      'mobile no': $('#mobile').value.trim(),
-      'company': $('#company').value.trim(),
-      'purpose': $('#purpose').value,
-      'person to visit': $('#person').value.trim(),
-      'visit date': $('#visitDate').value,
-      'visit time': $('#visitTime').value,
-      'insurance': insuranceChoice,
-      'insurance file path': insurancePath,
-      'additional documents': JSON.stringify(additionalPaths),
-      'declaration': true,
-      'status': 'Pending',
-      'application no': applicationNo
-    };
-
-    const { error } = await client
-      .from(SUPABASE_TABLE)
-      .insert([record]);
-
-    if (error) throw error;
-
-    $('#applicationNo').textContent = applicationNo;
-    formWrap.classList.add('hidden');
-    result.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  } catch (error) {
-    console.error(error);
-    showMessage(
-      `Registration could not be submitted: ${error.message}. Please contact the HSE team.`
-    );
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = 'Submit Registration →';
-  }
-});
-
-const today = new Date();
-const localDate = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
-
-$('#visitDate').min = localDate;
-$('#openPdf').disabled = true;
+   const record = {
+  registration_type: registrationType,
+  visitor_type: registrationType,
+  full_name: $('#fullName').value.trim(),
+  emirates_id: $('#eid').value.trim(),
+  mobile: $('#mobile').value.trim(),
+  company: $('#company').value.trim(),
+  purpose: $('#purpose').value,
+  person_to_visit: $('#person').value.trim(),
+  visit_date: $('#visitDate').value,
+  visit_time: $('#visitTime').value,
+  insurance: insuranceChoice,
+  insurance_file_path: insurancePath,
+  additional_documents: additionalPaths,
+  declaration: true,
+  status: 'Pending',
+  application_no: applicationNo
+};
