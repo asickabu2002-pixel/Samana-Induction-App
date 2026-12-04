@@ -187,7 +187,6 @@ form.addEventListener('submit', async (event) => {
       additionalPaths.push(path);
     }
 
-    const record = {
    const record = {
   registration_type: registrationType,
   visitor_type: registrationType,
