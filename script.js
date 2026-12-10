@@ -212,7 +212,27 @@ const { error } = await client
   .insert([record]);
 
 if (error) throw error;
+const { error: emailError } = await client.functions.invoke(
+  'swift-action',
+  {
+    body: {
+      application_no: applicationNo,
+      full_name: record.full_name,
+      visitor_type: record.visitor_type,
+      company: record.company,
+      mobile: record.mobile,
+      person_to_visit: record.person_to_visit,
+      visit_date: record.visit_date,
+      visit_time: record.visit_time,
+      purpose: record.purpose,
+      status: record.status
+    }
+  }
+);
 
+if (emailError) {
+  console.error('Email notification failed:', emailError);
+}
 $('#applicationNo').textContent = applicationNo;
 formWrap.classList.add('hidden');
 result.classList.remove('hidden');
