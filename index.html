@@ -129,6 +129,27 @@
       </label>
     </div>
 
+    <div class="panel" id="signaturePanel">
+      <div class="eyebrow">DIGITAL SIGNATURE</div>
+      <h2>Visitor / Client Signature</h2>
+      <p>Please sign below using your finger, mouse or touchpad.</p>
+
+      <canvas
+        id="signatureCanvas"
+        width="900"
+        height="260"
+        style="width:100%;height:180px;border:1px solid #ccc;border-radius:8px;touch-action:none;background:#fff;"
+      ></canvas>
+
+      <button class="secondary" type="button" id="clearSignature">
+        Clear Signature
+      </button>
+
+      <p id="signatureStatus" role="status">
+        Signature is required before submission.
+      </p>
+    </div>
+
     <button class="primary submit" type="submit">Submit Registration →</button>
     <button class="secondary" type="button" onclick="goHome()">Back</button>
     <p id="formMessage" role="status"></p>
