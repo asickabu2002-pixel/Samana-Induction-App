@@ -22,6 +22,71 @@ const insuranceFile = $('#insuranceFile');
 const pdfAcknowledgement = $('#pdfAcknowledgement');
 const message = $('#formMessage');
 
+// DIGITAL SIGNATURE SETUP
+const signatureCanvas = $('#signatureCanvas');
+const signatureStatus = $('#signatureStatus');
+const clearSignatureButton = $('#clearSignature');
+const signatureContext = signatureCanvas.getContext('2d');
+
+let hasSignature = false;
+let isDrawing = false;
+
+signatureContext.strokeStyle = '#111827';
+signatureContext.lineWidth = 3;
+signatureContext.lineCap = 'round';
+signatureContext.lineJoin = 'round';
+
+function getSignaturePosition(event) {
+  const rect = signatureCanvas.getBoundingClientRect();
+
+  return {
+    x: (event.clientX - rect.left) * (signatureCanvas.width / rect.width),
+    y: (event.clientY - rect.top) * (signatureCanvas.height / rect.height)
+  };
+}
+
+signatureCanvas.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  isDrawing = true;
+  signatureCanvas.setPointerCapture(event.pointerId);
+
+  const position = getSignaturePosition(event);
+  signatureContext.beginPath();
+  signatureContext.arc(position.x, position.y, 1.5, 0, Math.PI * 2);
+  signatureContext.fill();
+  signatureContext.beginPath();
+  signatureContext.moveTo(position.x, position.y);
+
+  hasSignature = true;
+  signatureStatus.textContent = 'Signature captured.';
+});
+
+signatureCanvas.addEventListener('pointermove', (event) => {
+  if (!isDrawing) return;
+
+  event.preventDefault();
+  const position = getSignaturePosition(event);
+  signatureContext.lineTo(position.x, position.y);
+  signatureContext.stroke();
+});
+
+function stopSignatureDrawing() {
+  isDrawing = false;
+}
+
+signatureCanvas.addEventListener('pointerup', stopSignatureDrawing);
+signatureCanvas.addEventListener('pointercancel', stopSignatureDrawing);
+
+clearSignatureButton.addEventListener('click', () => {
+  signatureContext.clearRect(
+    0, 0, signatureCanvas.width, signatureCanvas.height
+  );
+
+  hasSignature = false;
+  signatureStatus.textContent =
+    'Signature cleared. Please sign before submission.';
+});
+
 function showMessage(text) {
   message.textContent = text;
 }
@@ -139,7 +204,11 @@ form.addEventListener('submit', async (event) => {
     showMessage('Please select Visitor or Client registration.');
     return;
   }
-
+if (!hasSignature) {
+  showMessage('Please provide your digital signature before submission.');
+  signatureStatus.textContent = 'Signature is required.';
+  return;
+}
   if (!pdfOpened || !pdfAcknowledgement.checked) {
     showMessage('Please open the induction PDF and confirm your acknowledgement.');
     return;
