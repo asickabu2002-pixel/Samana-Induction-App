@@ -172,23 +172,7 @@ removeSignatureUploadButton.addEventListener('click', () => {
     ? 'Drawn signature is ready.'
     : 'Please draw or upload your signature.';
 });
-async function getSignatureFile() {
-  if (uploadedSignatureFile) return uploadedSignatureFile;
 
-  if (!hasDrawnSignature) {
-    throw new Error('Please provide your digital signature.');
-  }
-
-  const signatureBlob = await new Promise((resolve, reject) => {
-    signatureCanvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error('Could not capture signature.'));
-    }, 'image/png');
-  });
-
-  return new File([signatureBlob], 'signature.png', {
-    type: 'image/png'
-  });
 }
 function showMessage(text) {
   message.textContent = text;
