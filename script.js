@@ -172,7 +172,7 @@ removeSignatureUploadButton.addEventListener('click', () => {
     ? 'Drawn signature is ready.'
     : 'Please draw or upload your signature.';
 });
-function showMessage(text) {
+function showMessage(text) 
   message.textContent = text;
 }
 
